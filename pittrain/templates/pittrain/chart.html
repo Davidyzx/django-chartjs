@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Facts Added Over Time</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <h1>Facts Added Per Day</h1>
+  <canvas id="factChart" width="600" height="300"></canvas>
+
+  {{ labels|json_script:"labels" }}
+  {{ counts|json_script:"counts" }}
+
+  <script>
+    const labels = JSON.parse(document.getElementById("labels").textContent);
+    const counts = JSON.parse(document.getElementById("counts").textContent);
+
+    new Chart(document.getElementById("factChart"), {
+      type: "bar",
+      data: {
+        labels: labels,
+        datasets: [{ label: "Facts added", data: counts }]
+      }
+    });
+  </script>
+</body>
+</html>
